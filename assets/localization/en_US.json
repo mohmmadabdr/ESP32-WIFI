@@ -1,0 +1,50 @@
+{
+  "errors": {
+    "connection": "Can't reach the device. Make sure your phone is on the same WiFi.",
+    "unexpected": "Something went wrong"
+  },
+  "common": {
+    "retry": "Retry",
+    "done": "Done",
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Info",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "home": {
+    "title": "My devices",
+    "add_device": "Add device",
+    "empty": "No devices yet.\nTap \"Add device\" and scan the QR code on the device.",
+    "rename": "Rename",
+    "remove": "Remove",
+    "remove_confirm": "Remove this device from the app?",
+    "device_removed": "Device removed",
+    "language": "العربية"
+  },
+  "scan": {
+    "title": "Scan device QR",
+    "hint": "Point the camera at the QR code on the device",
+    "invalid_qr": "This QR code is not for an Air Monitor device",
+    "searching": "Looking for the device on your home network...",
+    "not_found": "Device not found.\nMake sure it is on and connected to WiFi, and your phone is on the same network.",
+    "added": "Device added",
+    "again": "Scan again"
+  },
+  "device": {
+    "title": "Device",
+    "default_name": "Device",
+    "temperature": "Temperature",
+    "humidity": "Humidity",
+    "air_quality": "Air quality",
+    "last_update": "Last update",
+    "sensor_error": "The temperature/humidity sensor isn't reading - check the wiring",
+    "not_found": "The device isn't on the network right now. Readings shown are old.",
+    "not_saved": "This device isn't saved"
+  },
+  "quality": {
+    "good": "Good",
+    "moderate": "Moderate",
+    "poor": "Poor"
+  }
+}
