@@ -8,6 +8,7 @@ class ReadingCard extends StatelessWidget {
     required this.value,
     this.caption,
     this.color,
+    this.trailing,
   });
 
   final IconData icon;
@@ -15,6 +16,7 @@ class ReadingCard extends StatelessWidget {
   final String value;
   final String? caption;
   final Color? color;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +45,7 @@ class ReadingCard extends StatelessWidget {
                 ],
               ),
             ),
+            if (trailing != null) trailing!,
           ],
         ),
       ),

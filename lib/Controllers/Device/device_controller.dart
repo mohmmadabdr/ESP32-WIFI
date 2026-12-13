@@ -18,6 +18,11 @@ class DeviceController extends GetxController with WidgetsBindingObserver {
   final RxBool isSearching = false.obs;
   final RxString errorMessage = ''.obs;
   final Rxn<DateTime> lastUpdate = Rxn<DateTime>();
+  final Rxn<IndoorMetrics> metrics = Rxn<IndoorMetrics>();
+  final Rxn<HistorySummary> summary = Rxn<HistorySummary>();
+  final RxInt secondsSinceUpdate = 0.obs;
+
+  final ReadingHistory _history = ReadingHistory();
 
   static const Duration _interval = Duration(seconds: 2);
   Timer? _timer;
@@ -58,7 +63,16 @@ class DeviceController extends GetxController with WidgetsBindingObserver {
 
   void _startPolling() {
     _timer?.cancel();
-    _timer = Timer.periodic(_interval, (_) => refreshNow());
+    _timer = Timer.periodic(_interval, (_) {
+      _tickAge();
+      refreshNow();
+    });
+  }
+
+  // Keeps "updated X s ago" moving even while the device is not answering.
+  void _tickAge() {
+    final last = lastUpdate.value;
+    if (last != null) secondsSinceUpdate.value = DateTime.now().difference(last).inSeconds;
   }
 
   Future<void> refreshNow() async {
@@ -115,8 +129,17 @@ class DeviceController extends GetxController with WidgetsBindingObserver {
   }
 
   void _applyReading(ReadingModel r) {
+    final now = DateTime.now();
     reading.value = r;
-    lastUpdate.value = DateTime.now();
+    lastUpdate.value = now;
+    secondsSinceUpdate.value = 0;
+    // A failed DHT22 reports 0 °C / 0 %, which would produce nonsense indicators.
+    if (r.sensorOk) {
+      metrics.value = IndoorMetrics.from(r);
+      summary.value = _history.add(r, now);
+    } else {
+      metrics.value = null;
+    }
     errorMessage.value = '';
     _failures = 0;
   }
