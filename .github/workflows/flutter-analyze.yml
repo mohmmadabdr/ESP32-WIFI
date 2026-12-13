@@ -1,0 +1,27 @@
+name: Flutter analyze
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      # android/ is not committed yet, so generate it for the build check,
+      # and drop the template counter test that flutter create adds.
+      - run: flutter create --project-name air_monitor --org com.airmonitor --platforms android .
+      - run: rm -f test/widget_test.dart
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter test --no-pub
+      - run: flutter build apk --debug
