@@ -10,7 +10,9 @@
     "warning": "Warning",
     "info": "Info",
     "save": "Save",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "yes": "Yes",
+    "no": "No"
   },
   "home": {
     "title": "My devices",
@@ -46,5 +48,86 @@
     "good": "Good",
     "moderate": "Moderate",
     "poor": "Poor"
+  },
+  "kpi": {
+    "score_title": "Room environment score",
+    "tip": {
+      "allGood": "Everything looks great",
+      "ventilate": "Open a window to refresh the air",
+      "dehumidify": "Humidity is high: use a dehumidifier or ventilate",
+      "humidify": "The air is dry: use a humidifier",
+      "cool": "The room is hot: cool it down",
+      "warm": "The room is cold: warm it up"
+    },
+    "section": {
+      "comfort": "Body comfort",
+      "health": "Humidity & health",
+      "air": "Air quality",
+      "stats": "Statistics",
+      "connection": "Device status"
+    },
+    "heat_index": "Feels like",
+    "heat_index_hint": "What your body feels with the humidity",
+    "humidex": "Humidex",
+    "dew_point": "Dew point",
+    "dew_point_hint": "Below it, moisture condenses on windows",
+    "absolute_humidity": "Absolute humidity",
+    "comfort_zone": "Comfort zone",
+    "comfort": {
+      "comfortable": "Comfortable",
+      "cold": "Cold",
+      "hot": "Hot",
+      "dry": "Dry",
+      "humid": "Humid"
+    },
+    "sleep": "Good for sleep?",
+    "sleep_hint": "18–22 °C, 40–60 % humidity, clean air",
+    "humidity_label": "Humidity level",
+    "humidity_level": {
+      "dry": "Very dry",
+      "low": "Low",
+      "ideal": "Ideal",
+      "humid": "Humid",
+      "veryHumid": "Very humid"
+    },
+    "mold": "Mold risk",
+    "dust_mites": "Dust mite risk",
+    "virus": "Virus spread conditions",
+    "virus_hint": "Best with humidity between 40 and 60 %",
+    "static": "Static electricity & dry skin",
+    "risk": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "air_level": "Air level",
+    "air": {
+      "excellent": "Excellent",
+      "good": "Good",
+      "moderate": "Moderate",
+      "poor": "Poor",
+      "hazardous": "Hazardous"
+    },
+    "ventilation": "Needs ventilation?",
+    "focus_label": "Effect on focus",
+    "focus": {
+      "none": "No effect",
+      "reduced": "Less focus, drowsy",
+      "strong": "Strong effect"
+    },
+    "air_note": "Air readings are estimated by the MQ135 sensor and need calibration.",
+    "trend": {
+      "up": "Rising",
+      "down": "Falling",
+      "stable": "Stable"
+    },
+    "minmax_hint": "Lowest and highest since this screen opened",
+    "connection": "Connection",
+    "online": "Online",
+    "offline": "Offline",
+    "seconds_ago": "@s seconds ago",
+    "sensor": "Temperature/humidity sensor",
+    "sensor_ok": "OK",
+    "sensor_fail": "Not reading"
   }
 }
